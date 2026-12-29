@@ -24,7 +24,7 @@ select yn in "Yes" "No"; do
       cat "${_create_zsh_plugin_basedir}/templates/fpath.zsh" >> "${plugin_name}/${plugin_name}.plugin.zsh"
       mkdir -p "${plugin_name}/functions"
       break;;
-    No) true;;
+    No) break;;
   esac
 done
 
@@ -35,7 +35,7 @@ select yn in "Yes" "No"; do
       cat "${_create_zsh_plugin_basedir}/templates/path.zsh" >> "${plugin_name}/${plugin_name}.plugin.zsh"
       mkdir -p "${plugin_name}/bin"
       break;;
-    No) true;;
+    No) break;;
   esac
 done
 
@@ -45,7 +45,7 @@ select yn in "Yes" "No"; do
     Yes)
       cat "${_create_zsh_plugin_basedir}/templates/hello.zsh" >> "${plugin_name}/${plugin_name}.plugin.zsh"
       break;;
-    No) true;;
+    No) break;;
   esac
 done
 
@@ -56,7 +56,7 @@ if (( $+functions[zpm-link] )); then
       Yes)
         zpm link "${plugin_name}"
         break;;
-      No) true;;
+      No) break;;
     esac
   done
 fi
